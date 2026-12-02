@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>GTM consent practice</title>
+
+    <!-- 1. Data layer + Consent Mode default (Advanced style), BEFORE GTM -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('consent', 'default', {
+            'ad_storage': 'denied', 'ad_user_data': 'denied',
+            'ad_personalization': 'denied', 'analytics_storage': 'denied',
+            'functionality_storage': 'denied', 'personalization_storage': 'denied',
+            'security_storage': 'granted', 'wait_for_update': 500
+        });
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M264KRKQ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+    </script>
+</head>
+
+<body>
+    <h1>Consent practice page</h1>
+
+    <!-- 3. A fake banner that imitates what OneTrust sends -->
+    <div id="banner">
+        <button id="accept">Accept all</button>
+        <button id="reject">Reject all</button>
+    </div>
+
+    <script>
+        function setConsent(all) {
+            var state = all ? 'granted' : 'denied';
+            gtag('consent', 'update', {
+                'ad_storage': state, 'ad_user_data': state,
+                'ad_personalization': state, 'analytics_storage': state
+            });
+            // Imitates OneTrust's data layer push
+            dataLayer.push({
+                'OnetrustActiveGroups': all ? ',C0001,C0002,C0003,C0004,' : ',C0001,',
+                'event': 'OneTrustGroupsUpdated'
+            });
+            document.getElementById('banner').style.display = 'none';
+        }
+        document.getElementById('accept').onclick = function () { setConsent(true); };
+        document.getElementById('reject').onclick = function () { setConsent(false); };
+    </script>
+</body>
+
+</html>
